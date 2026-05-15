@@ -1,0 +1,12 @@
+# Update 1: Project Setup & Configuration
+
+Successfully completed Step 1 of the implementation plan:
+
+1. **Virtual Environment**: Initialized a Python virtual environment (`venv`) to isolate project dependencies.
+2. **Dependencies**: Installed the required packages via pip: `django`, `djangorestframework`, and `djangorestframework-simplejwt`.
+3. **Project & App Creation**:
+   - Initialized the Django project `library_system`.
+   - Created the Django app `library`.
+4. **Configuration (`library_system/settings.py`)**:
+   - Added `rest_framework`, `rest_framework_simplejwt`, and `library` to the `INSTALLED_APPS` list.
+   - Configured `REST_FRAMEWORK` to use `JWTAuthentication` by default.

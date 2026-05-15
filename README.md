@@ -1,117 +1,112 @@
-# 📚 Lumina Library API
+# 📚 Production-Ready Library Management API
 
-A production-grade, transaction-safe REST API for managing a library system. Built with **Django** and **Django REST Framework**, this project demonstrates high-concurrency safe business logic, robust security, and cloud-native deployment patterns.
-
----
-
-## 🚀 Live Documentation
-- **Swagger UI**: `/api/docs/`
-- **ReDoc**: `/api/redoc/`
-- **API Base URL**: `/api/v1/`
+A robust, secure, and highly optimized REST API built with **Django** and **Django REST Framework (DRF)**. This system manages a library's inventory, user authentication, and borrowing transactions with built-in protection against race conditions and automated fine calculations.
 
 ---
 
-## ✨ Key Features
+## 🌟 Key Features
 
-### 🛡️ Security & Authentication
-- **JWT Authentication**: Secure user sessions using `djangorestframework-simplejwt`.
-- **Role-Based Access Control (RBAC)**: Distinct permissions for `Admins` (Inventory Management) and `Readers` (Borrowing/Browsing).
-- **Throttling**: Built-in rate limiting to prevent API abuse.
-- **Environment Safety**: Configuration management via `django-environ` to keep secrets secure.
+### 🔐 Security & Authentication
+- **JWT Authentication**: Secure user registration and login using JSON Web Tokens (SimpleJWT).
+- **Role-Based Access Control (RBAC)**: 
+  - **Admins**: Full CRUD access to the book inventory.
+  - **Users**: Browse books, borrow, return, and view personal history.
+- **Rate Limiting**: Protects endpoints from abuse (10 req/day for anon, 100 req/day for users).
 
-### ⚡ Performance & Reliability
-- **Transaction Safety**: Uses database-level locking (`select_for_update`) and atomic transactions to prevent race conditions during borrowing.
-- **Smart Caching**: List-view caching with automatic invalidation on any write operation (Create/Update/Delete).
-- **Soft Deletion**: Books are deactivated rather than physically deleted to preserve borrowing history integrity.
+### 📖 Library Management
+- **Transaction-Safe Borrowing**: Uses database-level locking (`select_for_update`) and atomic transactions to prevent over-borrowing and race conditions.
+- **Automated Fines**: Automatically calculates a **$1.00/day fine** if a book is returned after its 14-day due date.
+- **Soft Deletion**: Books are marked `is_active=False` rather than being deleted, preserving historical borrowing records.
+- **Advanced Search & Filter**: Search by title/author and filter by availability or specific authors.
+- **Performance Caching**: Book listings are cached to ensure high performance under load.
 
-### 📖 Library Logic
-- **Automated Fines**: Real-time fine calculation ($1.00/day) for overdue books.
-- **Borrow Limits**: Configurable per-user maximum active borrows.
-- **Advanced Search**: Search by Title, Author, or ISBN with pagination.
-
----
-
-## 🛠️ Tech Stack
-- **Backend**: Django 5.2, Django REST Framework
-- **Database**: SQLite (Development) / PostgreSQL compatible (Production)
-- **Server**: Gunicorn (WSGI)
-- **Static Files**: WhiteNoise
-- **Containerization**: Docker & Docker Compose
-- **Documentation**: drf-spectacular (OpenAPI 3.0)
+### 🛠️ Developer Experience
+- **Interactive Documentation**: Full OpenAPI/Swagger UI and ReDoc integration.
+- **Automated Testing**: Comprehensive unit tests and a PowerShell automation script for end-to-end verification.
+- **Structured Logging**: All critical actions and errors are logged to `logs/library.log`.
 
 ---
 
-## 💻 Local Development
+## ⚙️ Quick Start Guide
 
-### 1. Setup Environment
+### Option 1: Local Setup (Recommended)
+
+1. **Clone the Repository**
+2. **Create & Activate Virtual Environment**:
+   ```powershell
+   python -m venv venv
+   .\venv\Scripts\activate  # Windows
+   source venv/bin/activate # Mac/Linux
+   ```
+3. **Install Dependencies**:
+   *Note: If `pip` throws a "Fatal error in launcher", use `python -m pip` instead.*
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+4. **Initialize Database**:
+   ```bash
+   python manage.py migrate
+   ```
+5. **Create Admin User**:
+   ```bash
+   python manage.py createsuperuser
+   ```
+   *(Username: `admin`, Password: `adminpass123` is recommended for the test script).*
+6. **Seed Data (Optional)**:
+   ```bash
+   python seed_data.py
+   ```
+7. **Run Server**:
+   ```bash
+   python manage.py runserver
+   ```
+   API Root: `http://127.0.0.1:8000/api/v1/`
+
+---
+
+### Option 2: Docker Setup
+If you have Docker installed, simply run:
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/Library-Management.git
-cd Library-Management
-
-# Create and activate virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
+docker-compose up --build
 ```
-
-### 2. Configuration
-Create a `.env` file in the root directory (use `.env.example` as a template):
-```env
-DEBUG=True
-SECRET_KEY=your-local-secret-key
-ALLOWED_HOSTS=localhost,127.0.0.1
-DATABASE_URL=sqlite:///db.sqlite3
-```
-
-### 3. Initialize Database
-```bash
-python manage.py migrate
-python manage.py createsuperuser  # Create an admin account
-python seed_data.py               # Optional: Populate with test data
-```
-
-### 4. Run Backend Server
-```bash
-python manage.py runserver
-```
-
-### 5. Setup Frontend
-```bash
-cd frontend
-npm install
-npm run dev
-```
-The frontend will be available at `http://localhost:5173`. It is configured to proxy API requests to the backend at `http://localhost:8000`.
+The application will be available at `http://127.0.0.1:8000`.
 
 ---
 
-## 🚢 Production Deployment
+## 🧪 Testing the API
 
-This project is optimized for platforms like **Render**, **Railway**, or **DigitalOcean**.
+### Interactive Docs (Swagger)
+The easiest way to test the API is through the Swagger UI:
+👉 [http://127.0.0.1:8000/api/docs/](http://127.0.0.1:8000/api/docs/)
 
-### Render.com Deployment Steps:
-1. **New Web Service**: Connect your GitHub repository.
-2. **Environment Variables**:
-   - `DEBUG`: `False`
-   - `SECRET_KEY`: A long, random string.
-   - `ALLOWED_HOSTS`: Your production domain (e.g., `my-library.onrender.com`).
-   - `DATABASE_URL`: Your production database URI.
-3. **Build Command**: `pip install -r requirements.txt && python manage.py migrate && python manage.py collectstatic --noinput`
-4. **Start Command**: `gunicorn library_system.wsgi:application`
-
----
-
-## 🧪 Testing
-Run the automated test suite to verify logic:
-```bash
-python manage.py test
+### Automated Testing (Windows)
+While the server is running, open a new terminal and execute:
+```powershell
+.\test_endpoints.ps1
 ```
-*A PowerShell script `.\test_endpoints.ps1` is also available for integration testing.*
+This script handles the full flow: Registration -> Login -> Create Book -> Borrow -> Return.
 
 ---
 
-## 📄 License
-This project is licensed under the MIT License.
+## 🚀 API Endpoints Summary
+
+| Category | Endpoint | Method | Description |
+| :--- | :--- | :--- | :--- |
+| **Auth** | `/api/v1/register/` | `POST` | Create a new user account |
+| **Auth** | `/api/v1/login/` | `POST` | Get Access/Refresh JWT tokens |
+| **Books** | `/api/v1/books/` | `GET` | List/Search books (Cached) |
+| **Books** | `/api/v1/books/` | `POST` | Create a book (Admin Only) |
+| **Action** | `/api/v1/borrow/<id>/` | `POST` | Borrow a book (Atomic) |
+| **Action** | `/api/v1/return/<id>/` | `POST` | Return a book (Fine calc) |
+| **History** | `/api/v1/my-borrows/` | `GET` | View your borrowing history |
+
+---
+
+## 📁 Project Evolution
+This project was developed in stages, moving from a basic prototype to a production-grade system. Key updates included:
+- **Update 1-3**: Core Auth and Model setup.
+- **Update 4-6**: CRUD operations and Admin Portal customization.
+- **Update 8**: Implementation of production features (Docker, Fines, Throttling, Caching, and Versioning).
+
+---
+*Developed with Django 5.2 & DRF 3.17*
