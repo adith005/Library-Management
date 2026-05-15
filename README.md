@@ -73,10 +73,18 @@ python manage.py createsuperuser  # Create an admin account
 python seed_data.py               # Optional: Populate with test data
 ```
 
-### 4. Run Server
+### 4. Run Backend Server
 ```bash
 python manage.py runserver
 ```
+
+### 5. Setup Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+The frontend will be available at `http://localhost:5173`. It is configured to proxy API requests to the backend at `http://localhost:8000`.
 
 ---
 
