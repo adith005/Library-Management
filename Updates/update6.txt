@@ -1,0 +1,19 @@
+# Update 6: Django Admin Portal
+
+Successfully completed Step 6 of the implementation plan:
+
+1. **Book Admin Interface**:
+   - Registered the `Book` model in `library/admin.py`.
+   - Customized the `ModelAdmin` using `@admin.register(Book)`.
+   - Configured `list_display` to show `title`, `author`, `isbn`, `available_copies`, and `total_copies` directly in the list view.
+   - Added `list_filter` to easily filter books by `author`.
+   - Added `search_fields` allowing admins to quickly search by `title`, `author`, or `isbn`.
+
+2. **BorrowRecord Admin Interface**:
+   - Registered the `BorrowRecord` model in `library/admin.py`.
+   - Customized the `ModelAdmin` using `@admin.register(BorrowRecord)`.
+   - Configured `list_display` to instantly see which `user` borrowed which `book`, along with the `borrow_date`, `return_date`, and their `is_returned` status.
+   - Added `list_filter` allowing admins to filter records by `is_returned` status (e.g., finding all overdue/active borrows) and by `borrow_date`.
+   - Added `search_fields` to let admins search for specific records by the user's `username` or the book's `title`.
+
+The Django Admin Portal is now fully customized and ready for administrative staff to easily manage the library inventory and track all borrowing history.

@@ -1,0 +1,15 @@
+# Update 7: Deliverables & Documentation
+
+Successfully completed Step 7 of the implementation plan:
+
+1. **Testing Verification**: 
+   - We successfully verified all endpoints, including authentication, CRUD restrictions, and the complex concurrency constraints of the borrowing/return logic using the `test_endpoints.ps1` script.
+2. **README Creation**: 
+   - Created a comprehensive `README.md` at the root of the project.
+   - It details the project features, exact prerequisite and installation commands (including virtual environment setup and pip installations).
+   - It provides clear database setup commands (`makemigrations`, `migrate`) and instructions for creating the superuser.
+   - It contains a fully formatted API Documentation section with endpoints, methods, authorization requirements, and example JSON payloads.
+3. **Video Recording & Packaging**: 
+   - *(Note for User)*: The project is now 100% complete and ready. You just need to record your walkthrough video demonstrating the flows in Postman/Curl and the Django Admin, and then ZIP the `Library_management` folder for delivery.
+
+The core implementation is officially finished!
